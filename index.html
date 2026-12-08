@@ -25,7 +25,10 @@
 }
 *{box-sizing:border-box}
 html,body{margin:0}
-body{background:var(--night);color:var(--frost);font-family:var(--body);line-height:1.8;font-size:16px;-webkit-font-smoothing:antialiased}
+body{background:var(--night);color:var(--frost);font-family:var(--body);line-height:1.8;font-size:16px;-webkit-font-smoothing:antialiased;line-break:strict;word-break:auto-phrase}
+p,li,dd,h3{text-wrap:pretty}
+h1,h2,.note{text-wrap:balance}
+.nw{white-space:nowrap}
 a{color:inherit}
 img{max-width:100%;display:block}
 .wrap{max-width:760px;margin:0 auto;padding:0 20px}
@@ -40,11 +43,11 @@ img{max-width:100%;display:block}
 .hero .event{font-family:var(--display);font-weight:800;font-size:clamp(26px,7.4vw,40px);line-height:1.25;margin:0;letter-spacing:.04em}
 .hero .event span{font-family:var(--latin);font-style:italic;font-weight:500;color:var(--lamp);margin-left:.25em}
 .hero .contest{display:inline-block;margin:8px 0 22px;padding:4px 14px;border:1px solid var(--lamp);border-radius:999px;color:var(--lamp);font-weight:700;letter-spacing:.2em;font-size:clamp(14px,3.8vw,17px)}
-.hero h1{font-family:var(--display);font-weight:800;font-size:clamp(26px,7.6vw,48px);line-height:1.35;margin:0;letter-spacing:.02em;white-space:nowrap}
+.hero h1{font-family:var(--display);font-weight:800;font-size:clamp(26px,7.6vw,48px);line-height:1.35;margin:0;letter-spacing:.02em;white-space:nowrap;text-shadow:0 0 14px rgba(10,15,36,.95)}
 .hero h1 .glow{color:var(--lamp);text-shadow:0 0 28px rgba(242,193,78,.55),0 0 2px rgba(255,230,160,.9)}
 .hero .sub{font-family:var(--display);font-weight:600;font-size:clamp(18px,4.6vw,24px);margin:18px 0 0;color:var(--frost)}
 .hero .org{color:var(--mist);font-size:14px;margin:6px 0 0}
-.period{display:inline-grid;margin:26px auto 0;padding:18px 26px 16px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);position:relative}
+.period{display:grid;width:fit-content;margin:26px auto 0;padding:18px 26px 16px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);position:relative}
 .period .plabel{font-size:12px;letter-spacing:.35em;color:var(--lamp);margin-bottom:4px}
 .period .pline{display:flex;align-items:baseline;gap:10px;line-height:1.05}
 .period .p1{justify-self:start;padding-right:56px}
@@ -183,8 +186,9 @@ footer .name{font-family:var(--display);font-weight:800;color:var(--frost);font-
       <div class="sec-head"><span class="no">03</span><h2>応募のしかた</h2></div>
       <ol class="steps">
         <li><span class="n">1</span><div><h3>イルミネーションを撮る</h3><p>かまいし冬灯り2026の会場で撮影してください。<strong style="color:var(--frost)">写真には必ずイルミネーションが写るように</strong>お願いします。人物や動物は、写っていても写っていなくても応募できます。スマホでも大丈夫です。</p></div></li>
-        <li><span class="n">2</span><div><h3>フォームから送る</h3><p>「応募する」ボタンから写真をアップロード。Googleアカウントでのログインが必要です。1回の送信で1枚、何回でも応募できます。</p></div></li>
-        <li><span class="n">3</span><div><h3>結果発表を待つ</h3><p>結果はこのページと公式LINEで発表します。受賞者には公式LINEからご連絡します。</p></div></li>
+        <li><span class="n">2</span><div><h3>フォームから送る</h3><p>「応募する」ボタンから写真をアップロードします。Googleアカウントでのログインが必要です。1回の送信で1枚、何回でも応募できます。</p></div></li>
+        <li><span class="n">3</span><div><h3>公式LINEで「応募しました」と送る</h3><p>フォームを送ったら、最後に公式LINEのトークで「応募しました」と送ってください。これで応募完了です。受賞のご連絡に使います。</p></div></li>
+        <li><span class="n">4</span><div><h3>結果発表を待つ</h3><p>結果はこのページと公式LINEで発表します。受賞者には公式LINEからご連絡します。</p></div></li>
       </ol>
     </div>
   </section>
@@ -197,7 +201,7 @@ footer .name{font-family:var(--display);font-weight:800;color:var(--frost);font-
         <li>応募者ご本人が撮影した写真に限ります。</li>
         <li>人が写っている場合は、写っている方の了解を得てから応募してください。</li>
         <li>受賞作品は、ペンネームとともに公式LINE・Instagram・展示などで紹介させていただきます。</li>
-        <li>受賞のご連絡は公式LINEから行います。フォームにはLINEの表示名を入力してください。</li>
+        <li>受賞のご連絡は公式LINEから行います。フォームにはLINEの表示名を入力し、送信後は公式LINEで「応募しました」と送ってください。</li>
       </ul>
     </div>
   </section>
@@ -316,7 +320,7 @@ function renderPrizes(){
 function renderOutline(){
   const rows = [
     ['テーマ', `<strong>${esc(CONTEST.theme)}</strong>`],
-    ['募集期間', tbd(CONTEST.period)],
+    ['募集期間', CONTEST.period.split(' 〜 ').map(x => `<span class="nw">${esc(x)}</span>`).join(' 〜<br>')],
     ['結果発表', tbd(CONTEST.resultDate)],
     ['応募数', esc(CONTEST.entries)],
     ['審査方法', '賞の決め方は、追ってお知らせします'],
