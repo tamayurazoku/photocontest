@@ -79,6 +79,9 @@ section{padding:56px 0;border-top:1px solid rgba(154,162,196,.14)}
 .prize .rank{font-family:var(--display);font-weight:800;font-size:clamp(28px,8vw,40px);line-height:1.2;margin:0}
 .prize.top .rank{color:var(--lamp)}
 .prize .count{font-size:14px;color:var(--mist);margin:4px 0 16px}
+.prize .gift-img{margin:0 0 12px}
+.prize .gift-img img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:14px}
+.prize .gift-img figcaption{font-size:12px;color:var(--mist);text-align:right;margin-top:4px}
 .prize .gift{display:flex;gap:14px;align-items:center;padding:14px;border-radius:14px;background:rgba(10,15,36,.55);border:1px dashed rgba(154,162,196,.35)}
 .prize .gift .ph{flex:none;width:72px;height:72px;border-radius:12px;overflow:hidden;display:grid;place-items:center;color:var(--mist);font-size:11px;text-align:center;line-height:1.3}
 .prize .gift .ph img{width:100%;height:100%;object-fit:cover;border-radius:12px}
@@ -240,8 +243,8 @@ const CONTEST = {
   instagramUrl: 'https://www.instagram.com/kamaishi.akari.project/',
   hashtag: '#かまいし冬灯り',
   prizes: [
-    { rank: '最優秀賞', count: '1名', gift: '賞品（準備中）', detail: 'お楽しみに！内容が決まりしだい掲載します', image: '' },
-    { rank: '審査員賞', count: '1名', gift: '賞品（準備中）', detail: 'お楽しみに！内容が決まりしだい掲載します', image: '' }
+    { rank: '最優秀賞', count: '1名', gift: 'イオン商品券 3万円分', detail: 'いちばん心に残った一枚に贈ります', image: 'prize-gift-card.jpg' },
+    { rank: '優秀賞', count: '1名', gift: '釜石特産品詰め合わせ', detail: '釜石のおいしいものを詰め合わせてお届けします', image: 'prize-tokusan.jpg' }
   ],
   winners: [
     // 結果発表のときに入れる。image は写真のデータ（後でClaudeが差し込みます）
@@ -302,8 +305,9 @@ function renderPrizes(){
       ${medal(i===0)}
       <h3 class="rank">${esc(p.rank)}</h3>
       <p class="count">${esc(p.count)}</p>
+      ${p.image ? `<figure class="gift-img"><img src="${esc(p.image)}" alt="${esc(p.gift)}のイメージ" width="800" height="800" loading="lazy"><figcaption>※ 画像はイメージです</figcaption></figure>` : ''}
       <div class="gift">
-        <div class="ph">${p.image ? `<img src="${esc(p.image)}" alt="${esc(p.gift)}">` : GIFT_SVG}</div>
+        ${p.image ? '' : `<div class="ph">${GIFT_SVG}</div>`}
         <div><b>${esc(p.gift)}</b><span>${esc(p.detail)}</span></div>
       </div>
     </article>`).join('');
